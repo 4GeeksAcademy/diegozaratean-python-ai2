@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 29: Fundamentos de Python - 4Geeks Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Barra de progreso superior -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="presentation-container">
+
+        <!-- SLIDE 1: Portada (Imagen a la izquierda) -->
+        <div class="slide slide-cover active">
+            <div class="cover-image-side">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Estudiante 4Geeks Academy">
+            </div>
+            <div class="cover-text-side">
+                <span class="badge-tag">Clase 29 • 4Geeks Academy</span>
+                <h1 class="cover-title">Clase 29:<br><span>Programación Backend con Python</span></h1>
+                <p class="cover-subtitle">Aprende las bases de la programación backend, la historia de Python y los conceptos indispensables para construir tus primeros algoritmos.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Historia y Origen (Diseño 2 Columnas) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">1. Origen e Historia de Python</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <!-- Columna Izquierda -->
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">¿Qué es Python y cuándo nació?</h2>
+                    <p class="slide-main-desc">
+                        Python es un lenguaje de programación de alto nivel, interpretado y de tipado dinámico, diseñado para priorizar la legibilidad del código.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">
+                            <span>💡</span> Dato Curioso del Nombre
+                        </div>
+                        <p class="callout-text">
+                            El nombre no proviene del reptil, sino del grupo cómico británico <strong>Monty Python</strong>, del cual su creador era gran admirador.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha -->
+                <div class="slide-col-right">
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-blue);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <circle cx="19" cy="11" r="2"/>
+                                <path d="M19 8v1"/>
+                                <path d="M19 13v1"/>
+                                <path d="M21.6 9.5l-.87.5"/>
+                                <path d="M17.27 12l-.87.5"/>
+                                <path d="M21.6 12.5l-.87-.5"/>
+                                <path d="M17.27 10l-.87-.5"/>
+                            </svg>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Creado por Guido van Rossum</div>
+                            <div class="icon-card-desc">Desarrollado en el CWI (Países Bajos) a finales de los años 80.</div>
+                        </div>
+                    </div>
+
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-green);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                                <path d="m9 16 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Lanzamiento Inicial: 1991</div>
+                            <div class="icon-card-desc">La versión 0.9.0 fue publicada oficialmente en febrero de 1991.</div>
+                        </div>
+                    </div>
+
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-purple);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="6" y1="3" x2="6" y2="15"/>
+                                <circle cx="18" cy="6" r="3"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <path d="M18 9a9 9 0 0 1-9 9"/>
+                            </svg>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Filosofía: "Zen de Python"</div>
+                            <div class="icon-card-desc">"Lo simple es mejor que lo complejo. La legibilidad cuenta."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: ¿Por qué Python es el lenguaje más popular? -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">2. ¿Por qué Python es el lenguaje más popular?</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 14px;">Pilares de su Éxito en la Industria</h2>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Sintaxis Clara y Limpia</div>
+                            <div class="step-desc">Escribir Python es casi como escribir pseudocódigo en inglés. Reduce drásticamente las líneas de código necesarias.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Ecosistema Gigante de Librerías (PyPI)</div>
+                            <div class="step-desc">Más de 400,000 paquetes disponibles para Inteligencia Artificial, Web, Ciencia de Datos y Automatización.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Multiplataforma y Versátil</div>
+                            <div class="step-desc">Corre de manera nativa en Windows, macOS, Linux y servidores en la nube sin modificar tu código.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-orange);">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Gran Comunidad Mundial</div>
+                            <div class="step-desc">Documentación masiva, soporte continuo y rápida adopción en las mejores universidades y empresas del mundo.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Aplicaciones e Industrias -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">3. Aplicaciones e Industrias</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 10px;">¿Dónde se usa Python y qué empresas lo lideran?</h2>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Área de Aplicación</th>
+                            <th>Tecnologías / Frameworks</th>
+                            <th>Empresas Líderes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Desarrollo Web Backend</strong></td>
+                            <td>Django, Flask, FastAPI</td>
+                            <td>
+                                <div class="company-tags">
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <defs>
+                                                <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+                                                    <stop offset="0%" stop-color="#fdf497"/>
+                                                    <stop offset="5%" stop-color="#fdf497"/>
+                                                    <stop offset="45%" stop-color="#fd5949"/>
+                                                    <stop offset="60%" stop-color="#d6249f"/>
+                                                    <stop offset="90%" stop-color="#285AEB"/>
+                                                </radialGradient>
+                                            </defs>
+                                            <rect width="24" height="24" rx="6" fill="url(#igGrad)"/>
+                                            <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                                            <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                                            <circle cx="16.2" cy="7.8" r="0.9" fill="#ffffff"/>
+                                        </svg>
+                                        Instagram
+                                    </span>
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+                                            <path fill="#ffffff" d="M17.494 17.306c-.215.353-.674.464-1.027.248-2.812-1.718-6.353-2.107-10.523-1.155-.403.092-.808-.163-.9-.566-.092-.403.163-.808.566-.9 4.568-1.044 8.49-.606 11.636 1.346.353.216.464.674.248 1.027zm1.467-3.26c-.27.441-.85.58-1.291.31-3.22-1.979-8.127-2.55-11.936-1.393-.497.151-1.027-.134-1.178-.631-.151-.497.134-1.027.631-1.178 4.354-1.321 9.774-.682 13.464 1.583.441.27.58.85.31 1.291zm.126-3.41c-3.86-2.292-10.228-2.504-13.914-1.385-.593.18-1.222-.158-1.402-.751-.18-.593.158-1.222.751-1.402 4.238-1.286 11.275-1.04 15.698 1.587.533.316.708 1.008.392 1.541-.316.533-1.008.708-1.525.41z"/>
+                                        </svg>
+                                        Spotify
+                                    </span>
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <rect width="24" height="24" rx="4" fill="#000000"/>
+                                            <path d="M7 4.5v15l3.5-.8V4.5H7zm6.5 0v13.4l3.5.8V4.5h-3.5zm-3.5 0l3.5 13.4V4.5h-3.5z" fill="#E50914"/>
+                                        </svg>
+                                        Netflix
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Inteligencia Artificial & Data</strong></td>
+                            <td>PyTorch, TensorFlow, Pandas</td>
+                            <td>
+                                <div class="company-tags">
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <circle cx="12" cy="12" r="12" fill="#10A37F"/>
+                                            <path fill="#ffffff" d="M18.8 9.2a3.8 3.8 0 0 0-.3-3.1 3.8 3.8 0 0 0-4.1-1.8 3.8 3.8 0 0 0-3.3-1.6 3.8 3.8 0 0 0-3.6 2.5 3.8 3.8 0 0 0-2.5 1.8 3.8 3.8 0 0 0 .5 4.5 3.8 3.8 0 0 0 .3 3.1 3.8 3.8 0 0 0 4.1 1.8 3.8 3.8 0 0 0 3.3 1.6 3.8 3.8 0 0 0 3.6-2.5 3.8 3.8 0 0 0 2.5-1.8 3.8 3.8 0 0 0-.5-4.5zm-5.7 7.9a2.8 2.8 0 0 1-1.8-.7l.1-.1 3-1.7a.5.5 0 0 0 .3-.4v-4.2l1.3.7v3.5a2.8 2.8 0 0 1-2.9 2.9zm-6.1-2.6a2.8 2.8 0 0 1-.3-1.9l.1.1 3 1.7a.5.5 0 0 0 .5 0l3.7-2.1v1.5l-3.2 1.8a2.8 2.8 0 0 1-3.8-1.1zm-.8-6.5a2.8 2.8 0 0 1 1.5-1.2v3.6a.5.5 0 0 0 .2.4l3.7 2.1-1.3.7-3-1.7a2.8 2.8 0 0 1-1.1-3.9zm10 2l-3.7-2.1 1.3-.7 3 1.7a2.8 2.8 0 0 1-.4 5.1v-3.6a.5.5 0 0 0-.2-.4zm1.3-2.5l-.1-.1-3-1.7a.5.5 0 0 0-.5 0l-3.7 2.1V7.3l3.2-1.8a2.8 2.8 0 0 1 4.1 2.9zm-5.8-3.6a2.8 2.8 0 0 1 1.8.7l-.1.1-3 1.7a.5.5 0 0 0-.3.4v4.2l-1.3-.7V7a2.8 2.8 0 0 1 2.9-2.9z"/>
+                                        </svg>
+                                        OpenAI
+                                    </span>
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/>
+                                            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                                        </svg>
+                                        Google
+                                    </span>
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <defs>
+                                                <linearGradient id="metaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#0064E0"/>
+                                                    <stop offset="100%" stop-color="#0081FB"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path fill="url(#metaGrad)" d="M16.96 4c-1.57 0-3.03.66-4.96 2.77C10.07 4.66 8.61 4 7.04 4 3.36 4 0 7.57 0 12.24c0 4.62 3.18 7.76 6.74 7.76 1.95 0 3.66-.9 5.26-2.99 1.6 2.09 3.31 2.99 5.26 2.99 3.56 0 6.74-3.14 6.74-7.76C24 7.57 20.64 4 16.96 4zm-9.92 13.88c-2.34 0-4.64-2.19-4.64-5.64 0-3.47 2.3-5.64 4.64-5.64 1.25 0 2.37.58 3.68 2.34-1.98 2.82-3.12 4.95-3.68 8.94zm9.92 0c-.56-3.99-1.7-6.12-3.68-8.94 1.31-1.76 2.43-2.34 3.68-2.34 2.34 0 4.64 2.17 4.64 5.64 0 3.45-2.3 5.64-4.64 5.64z"/>
+                                        </svg>
+                                        Meta
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Automatización & Scripting</strong></td>
+                            <td>Selenium, BeautifulSoup, Scrapy</td>
+                            <td>
+                                <div class="company-tags">
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#0061FF">
+                                            <path d="M6 2L0 6.5l6 4.5 6-4.5L6 2zm12 0l-6 4.5 6 4.5 6-4.5L18 2zM0 15.5l6 4.5 6-4.5-6-4.5-6 4.5zm18-4.5l-6 4.5 6 4.5 6-4.5-6-4.5zm-6 5.5l-6 4.5 6 4.5 6-4.5-6-4.5z"/>
+                                        </svg>
+                                        Dropbox
+                                    </span>
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <circle cx="12" cy="12" r="12" fill="#000000"/>
+                                            <text x="12" y="16.5" font-family="'Inter', sans-serif" font-weight="900" font-size="13" fill="#ffffff" text-anchor="middle">U</text>
+                                        </svg>
+                                        Uber
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cloud & Computación Científica</strong></td>
+                            <td>SciPy, Ansible, AWS SDK</td>
+                            <td>
+                                <div class="company-tags">
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <circle cx="12" cy="12" r="12" fill="#0B3D91"/>
+                                            <ellipse cx="12" cy="12" rx="9.5" ry="4" fill="none" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(-25 12 12)"/>
+                                            <path d="M4 16l8-10 8 10" stroke="#FC3D21" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                            <text x="12" y="14" font-family="'Inter', sans-serif" font-weight="900" font-size="5.8" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.4">NASA</text>
+                                        </svg>
+                                        NASA
+                                    </span>
+                                    <span class="company-badge">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <text x="10" y="13" font-family="'Inter', sans-serif" font-weight="900" font-size="13" fill="#131921" text-anchor="middle">a</text>
+                                            <path d="M4 17c3.5 2.2 9.5 2.5 13.5-.5" stroke="#FF9900" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                            <polygon points="18.5,15.5 19.5,18.5 16.5,17.5" fill="#FF9900"/>
+                                        </svg>
+                                        Amazon
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Variables y Asignación -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">2. Variables y Asignación</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Declaración y Asignación en Memoria</h2>
+                <p class="slide-main-desc" style="margin-bottom: 12px;">
+                    Una <strong>variable</strong> es un contenedor en memoria para almacenar información. Se usa el operador <code>=</code> para asignar un valor.
+                </p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">variables.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block"><span class="code-comment"># Declaración e inicialización de variables</span>
+nombre = <span class="code-string">"Diego"</span>
+edad = <span class="code-number">28</span>
+precio = <span class="code-number">19.99</span>
+es_estudiante = <span class="code-boolean">True</span>
+
+<span class="code-comment"># Reasignación de un nuevo valor</span>
+edad = <span class="code-number">29</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Tipos de Datos Primitivos -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">3. Tipos de Datos Primitivos</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">str</div>
+                        <div class="step-content">
+                            <div class="step-title">Textos / Cadenas</div>
+                            <div class="step-desc"><code>"Hola Mundo"</code> — Secuencia de caracteres delimitada por comillas.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">int</div>
+                        <div class="step-content">
+                            <div class="step-title">Enteros</div>
+                            <div class="step-desc"><code>42</code>, <code>-10</code> — Números enteros sin parte decimal.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">float</div>
+                        <div class="step-content">
+                            <div class="step-title">Flotantes / Decimales</div>
+                            <div class="step-desc"><code>3.1416</code>, <code>0.5</code> — Números con parte decimal.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-orange);">bool</div>
+                        <div class="step-content">
+                            <div class="step-title">Booleanos</div>
+                            <div class="step-desc"><code>True</code> o <code>False</code> — Valores lógicos de verdad.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Operaciones Básicas -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">4. Operaciones Básicas</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Aritmética y Formato de Texto</h2>
+                <p class="slide-main-desc" style="margin-bottom: 12px;">
+                    Python permite realizar cálculos matemáticos directos y combinar variables con cadenas usando <strong>f-strings</strong>.
+                </p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">operaciones.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block"><span class="code-comment"># Operaciones Aritméticas Básicas</span>
+suma = <span class="code-number">10</span> + <span class="code-number">5</span>            <span class="code-comment"># 15</span>
+resta = <span class="code-number">10</span> - <span class="code-number">3</span>           <span class="code-comment"># 7</span>
+multiplicacion = <span class="code-number">4</span> * <span class="code-number">2</span>    <span class="code-comment"># 8</span>
+division = <span class="code-number">10</span> / <span class="code-number">2</span>        <span class="code-comment"># 5.0 (Retorna float)</span>
+division_entera = <span class="code-number">10</span> // <span class="code-number">3</span> <span class="code-comment"># 3</span>
+modulo = <span class="code-number">10</span> % <span class="code-number">3</span>          <span class="code-comment"># 1 (Residuo de la división)</span>
+
+<span class="code-comment"># Formato de cadenas dinámicas (f-strings)</span>
+saludo = <span class="code-string">f"Hola {nombre}, tienes {edad} años."</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Funciones -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">5. Funciones en Python</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Modularización y Reutilización</h2>
+                <p class="slide-main-desc" style="margin-bottom: 12px;">
+                    Bloques de código reutilizables declarados con la palabra clave <code>def</code>.
+                </p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">funciones.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block"><span class="code-comment"># Declaración de la función</span>
+<span class="code-keyword">def</span> <span class="code-function">saludar</span>(nombre_usuario):
+    <span class="code-keyword">return</span> <span class="code-string">f"¡Bienvenido(a), {nombre_usuario}!"</span>
+
+<span class="code-comment"># Ejecución o llamada a la función</span>
+mensaje = <span class="code-function">saludar</span>(<span class="code-string">"Carlos"</span>)
+<span class="code-builtin">print</span>(mensaje)</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Scope (Alcance) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">Scope: Variables Locales vs. Globales</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Alcance de Variables (Scope)</h2>
+                <p class="slide-main-desc" style="margin-bottom: 12px;">
+                    Las variables creadas fuera de una función son <strong>globales</strong>. Las creadas dentro son <strong>locales</strong> y no existen fuera.
+                </p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">scope.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block">variable_global = <span class="code-string">"Soy Global"</span>
+
+<span class="code-keyword">def</span> <span class="code-function">mi_funcion</span>():
+    variable_local = <span class="code-string">"Soy Local"</span>
+    <span class="code-builtin">print</span>(variable_global)  <span class="code-comment"># ✅ Accesible desde adentro</span>
+    <span class="code-builtin">print</span>(variable_local)   <span class="code-comment"># ✅ Accesible en su scope</span>
+
+<span class="code-function">mi_funcion</span>()
+
+<span class="code-comment"># print(variable_local)     # ❌ Error: NameError (no existe fuera)</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Condicionales (If / Else) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">6. Decisiones Lógicas (If / Else)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Control de Flujo Condicional</h2>
+                <p class="slide-main-desc" style="margin-bottom: 12px;">
+                    Permite bifurcar el flujo de ejecución según condiciones booleanas evaluadas con <code>if</code>, <code>elif</code> y <code>else</code>.
+                </p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">condicionales.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block">edad = <span class="code-number">18</span>
+
+<span class="code-keyword">if</span> edad >= <span class="code-number">18</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Acceso concedido: Mayor de edad"</span>)
+<span class="code-keyword">elif</span> edad >= <span class="code-number">13</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Acceso restringido: Adolescente"</span>)
+<span class="code-keyword">else</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Acceso denegado: Menor de edad"</span>)</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Bucles e Iteración -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">7. Bucles (While & For...In)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Iteración y Automatización de Tareas</h2>
+                <div class="two-columns">
+                    <div>
+                        <p style="font-size: 0.88rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Bucle While (Por Condición)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">while_loop.py</div>
+                            </div>
+                            <pre class="code-block">contador = <span class="code-number">0</span>
+
+<span class="code-keyword">while</span> contador < <span class="code-number">3</span>:
+    <span class="code-builtin">print</span>(contador)
+    contador += <span class="code-number">1</span></pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.88rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Bucle For...In (Por Elemento)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">for_loop.py</div>
+                            </div>
+                            <pre class="code-block">lenguajes = [<span class="code-string">"Python"</span>, <span class="code-string">"JS"</span>]
+
+<span class="code-keyword">for</span> item <span class="code-keyword">in</span> lenguajes:
+    <span class="code-builtin">print</span>(item)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Resumen Algoritmos -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">8. Las 5 Herramientas Básicas para Algoritmos</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Variables</div>
+                            <div class="step-desc">Para guardar el estado y los datos de la aplicación.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Condicionales (If / Else)</div>
+                            <div class="step-desc">Para tomar decisiones lógicas en el flujo del código.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Estructuras de Datos (Listas)</div>
+                            <div class="step-desc">Para agrupar y gestionar colecciones de datos.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-orange);">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Bucles (Loops)</div>
+                            <div class="step-desc">Para iterar y repetir tareas de forma automatizada.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-cyan);">5</div>
+                        <div class="step-content">
+                            <div class="step-title">Funciones</div>
+                            <div class="step-desc">Para estructurar, modularizar y reutilizar código.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controles de Navegación -->
+    <div class="nav-controls">
+        <div class="nav-btn-group">
+            <a href="../index.html" class="nav-btn nav-btn-outline">🏠 Menú Principal</a>
+            <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Anterior</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Diapositiva 1 de 12</div>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Siguiente →</button>
+    </div>
+
+    <div class="keyboard-hint">
+        💡 Usa las teclas <kbd>←</kbd> <kbd>→</kbd> o la barra <kbd>Espacio</kbd> para navegar
+    </div>
+
+    <script src="../assets/js/presentation.js"></script>
+</body>
+</html>

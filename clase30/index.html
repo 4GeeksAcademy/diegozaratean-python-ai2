@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 30: Trabajando con Listas y Diccionarios en Python - 4Geeks Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Barra de progreso superior -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="presentation-container">
+
+        <!-- SLIDE 1: Portada -->
+        <div class="slide slide-cover active">
+            <div class="cover-image-side">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Python Lists and Dictionaries">
+            </div>
+            <div class="cover-text-side">
+                <span class="badge-tag">Clase 30 • 4Geeks Academy</span>
+                <h1 class="cover-title">Clase 30:<br><span>Listas y Diccionarios</span></h1>
+                <p class="cover-subtitle">Domina las estructuras de datos fundamentales en Python: gestión de listas, diccionarios clave-valor y algoritmos esenciales de ordenamiento y búsqueda.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: ¿Qué es una Lista en Python? -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">1. ¿Qué es una Lista en Python?</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Estructura Ordenada y Mutable</h2>
+                    <p class="slide-main-desc">
+                        Una <strong>lista</strong> es una colección que permite agrupar múltiples valores bajo una sola variable delimitada por corchetes <code>[]</code>.
+                    </p>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-blue);">01</div>
+                            <div class="step-content">
+                                <div class="step-title">Ordenada</div>
+                                <div class="step-desc">Cada elemento tiene una posición fija por índice desde <code>0</code>.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-green);">02</div>
+                            <div class="step-content">
+                                <div class="step-title">Mutable</div>
+                                <div class="step-desc">Se pueden añadir, modificar o borrar elementos en caliente.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-purple);">03</div>
+                            <div class="step-content">
+                                <div class="step-title">Heterogénea</div>
+                                <div class="step-desc">Acepta cualquier tipo de dato (textos, números, booleanos).</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">listas_declaracion.py</div>
+                            <div class="editor-lang">PYTHON</div>
+                        </div>
+                        <pre class="code-block"><span class="code-comment"># 1. Lista vacía</span>
+lista_vacia = []
+
+<span class="code-comment"># 2. Lista homogénea (mismo tipo)</span>
+frutas = [<span class="code-string">"manzana"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cereza"</span>]
+
+<span class="code-comment"># 3. Lista heterogénea (múltiples tipos)</span>
+usuario = [<span class="code-string">"Diego"</span>, <span class="code-number">28</span>, <span class="code-boolean">True</span>, <span class="code-number">182.5</span>]</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Acceder y Actualizar Elementos -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">2. Acceder y Actualizar Elementos</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Índices e Indexación Negativa</h2>
+                    <p class="slide-main-desc">
+                        Python es <strong>0-indexed</strong>: el primer elemento está en la posición <code>0</code>.
+                    </p>
+                    <div class="callout-card" style="margin-bottom: 15px;">
+                        <div class="callout-title">💡 Índices Negativos</div>
+                        <p class="callout-text">
+                            Usa <code>[-1]</code> para obtener el último elemento, <code>[-2]</code> para el penúltimo, etc., sin necesidad de calcular el tamaño de la lista.
+                        </p>
+                    </div>
+                    <div class="callout-card">
+                        <div class="callout-title">✏️ Mutabilidad Directa</div>
+                        <p class="callout-text">
+                            Reasigna el valor en la posición deseada con: <code>frutas[1] = "pera"</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">indices_y_mutabilidad.py</div>
+                            <div class="editor-lang">PYTHON</div>
+                        </div>
+                        <pre class="code-block">lenguajes = [<span class="code-string">"Python"</span>, <span class="code-string">"JavaScript"</span>, <span class="code-string">"C++"</span>, <span class="code-string">"Java"</span>]
+
+<span class="code-comment"># Acceso positivo y negativo</span>
+<span class="code-builtin">print</span>(lenguajes[<span class="code-number">0</span>])   <span class="code-comment"># "Python" (Primero)</span>
+<span class="code-builtin">print</span>(lenguajes[-<span class="code-number">1</span>])  <span class="code-comment"># "Java" (Último)</span>
+
+<span class="code-comment"># Actualizar un elemento existente</span>
+frutas = [<span class="code-string">"manzana"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cereza"</span>]
+frutas[<span class="code-number">1</span>] = <span class="code-string">"pera"</span>
+
+<span class="code-builtin">print</span>(frutas) <span class="code-comment"># ['manzana', 'pera', 'cereza']</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Agregar Elementos: append vs insert -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">3. Agregar Elementos: append() vs insert()</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Métodos para Extender Listas</h2>
+                <table class="custom-table" style="margin-top: 5px; margin-bottom: 12px;">
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>Comportamiento</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>append(elem)</code></td>
+                            <td>Agrega el elemento al <strong>final</strong> de la lista. Operación $O(1)$.</td>
+                            <td><code>numeros.append(40)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>insert(pos, elem)</code></td>
+                            <td>Inserta en una <strong>posición específica</strong>, desplazando los elementos siguientes.</td>
+                            <td><code>numeros.insert(1, 15)</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">agregar_elementos.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block">numeros = [<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>]
+
+<span class="code-comment"># 1. append(): agrega al final</span>
+numeros.append(<span class="code-number">40</span>)
+<span class="code-builtin">print</span>(numeros) <span class="code-comment"># [10, 20, 30, 40]</span>
+
+<span class="code-comment"># 2. insert(pos, elem): agrega en el índice 1</span>
+numeros.insert(<span class="code-number">1</span>, <span class="code-number">15</span>)
+<span class="code-builtin">print</span>(numeros) <span class="code-comment"># [10, 15, 20, 30, 40]</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Eliminar Elementos: pop, remove y del -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">4. Eliminar Elementos: pop, remove y del</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">3 Formas de Eliminar</h2>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-blue);">pop</div>
+                            <div class="step-content">
+                                <div class="step-title"><code>pop(índice)</code></div>
+                                <div class="step-desc">Elimina por posición y <strong>retorna</strong> el elemento (por defecto el último).</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-green);">rem</div>
+                            <div class="step-content">
+                                <div class="step-title"><code>remove(valor)</code></div>
+                                <div class="step-desc">Elimina la <strong>primera coincidencia</strong> del valor especificado.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-purple);">del</div>
+                            <div class="step-content">
+                                <div class="step-title"><code>del lista[i]</code></div>
+                                <div class="step-desc">Sentencia nativa para borrar por índice o rango en memoria.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">eliminar_elementos.py</div>
+                            <div class="editor-lang">PYTHON</div>
+                        </div>
+                        <pre class="code-block">colores = [<span class="code-string">"rojo"</span>, <span class="code-string">"verde"</span>, <span class="code-string">"azul"</span>, <span class="code-string">"amarillo"</span>]
+
+<span class="code-comment"># 1. remove() por valor</span>
+colores.remove(<span class="code-string">"verde"</span>) <span class="code-comment"># ['rojo', 'azul', 'amarillo']</span>
+
+<span class="code-comment"># 2. pop() por índice (devuelve el valor)</span>
+eliminado = colores.pop(<span class="code-number">1</span>) <span class="code-comment"># Retorna 'azul'</span>
+
+<span class="code-comment"># 3. del por índice directo</span>
+<span class="code-keyword">del</span> colores[<span class="code-number">0</span>] <span class="code-comment"># ['amarillo']</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Recorrer Listas -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">5. Recorrer Listas (Loops & Enumerate)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Iteración Directa y con Índices</h2>
+                <p class="slide-main-desc" style="margin-bottom: 12px;">
+                    En Python recorremos listas de forma idiomática con <code>for ... in</code> o usando la función <code>enumerate()</code> para obtener tanto el índice como el elemento.
+                </p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">recorrer_listas.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block">estudiantes = [<span class="code-string">"Ana"</span>, <span class="code-string">"Carlos"</span>, <span class="code-string">"Beatriz"</span>]
+
+<span class="code-comment"># 1. Bucle for directo (acceso por elemento)</span>
+<span class="code-keyword">for</span> estudiante <span class="code-keyword">in</span> estudiantes:
+    <span class="code-builtin">print</span>(<span class="code-string">f"Estudiante: {estudiante}"</span>)
+
+<span class="code-comment"># 2. Bucle con índice y valor usando enumerate()</span>
+<span class="code-keyword">for</span> i, estudiante <span class="code-keyword">in</span> <span class="code-builtin">enumerate</span>(estudiantes):
+    <span class="code-builtin">print</span>(<span class="code-string">f"Índice {i}: {estudiante}"</span>)</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Introducción a Diccionarios -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">6. Diccionarios en Python (Clave-Valor)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Estructura de Pares Clave : Valor</h2>
+                    <p class="slide-main-desc">
+                        Un <strong>diccionario</strong> es una estructura mutable organizada en llaves <code>{}</code> donde cada dato se almacena bajo una <strong>clave única</strong>.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">📖 Analogía del Diccionario</div>
+                        <p class="callout-text">
+                            Igual que en un diccionario real buscas una <strong>palabra (clave)</strong> para leer su <strong>definición (valor)</strong>, en Python accedes a los datos mediante su clave en tiempo constante $O(1)$.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">diccionario_intro.py</div>
+                            <div class="editor-lang">PYTHON</div>
+                        </div>
+                        <pre class="code-block"><span class="code-comment"># Declaración con llaves { clave: valor }</span>
+estudiante = {
+    <span class="code-string">"nombre"</span>: <span class="code-string">"Diego"</span>,
+    <span class="code-string">"edad"</span>: <span class="code-number">28</span>,
+    <span class="code-string">"curso"</span>: <span class="code-string">"Full Stack"</span>,
+    <span class="code-string">"activo"</span>: <span class="code-boolean">True</span>
+}
+
+<span class="code-builtin">print</span>(estudiante[<span class="code-string">"nombre"</span>]) <span class="code-comment"># "Diego"</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Operaciones con Diccionarios -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">7. Acceso Seguro, Modificación y Eliminación</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Manipulación de Datos en Diccionarios</h2>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">operaciones_diccionarios.py</div>
+                        <div class="editor-lang">PYTHON</div>
+                    </div>
+                    <pre class="code-block"><span class="code-comment"># 1. Acceso seguro con .get() (evita KeyError si la clave no existe)</span>
+pais = estudiante.get(<span class="code-string">"pais"</span>, <span class="code-string">"CO"</span>) <span class="code-comment"># Retorna "CO" por defecto</span>
+
+<span class="code-comment"># 2. Modificar un valor existente o agregar una clave nueva</span>
+estudiante[<span class="code-string">"edad"</span>] = <span class="code-number">29</span>           <span class="code-comment"># Actualiza valor</span>
+estudiante[<span class="code-string">"ciudad"</span>] = <span class="code-string">"Bogotá"</span>   <span class="code-comment"># Crea nueva clave</span>
+
+<span class="code-comment"># 3. Eliminar con del o extraer con pop()</span>
+<span class="code-keyword">del</span> estudiante[<span class="code-string">"activo"</span>]          <span class="code-comment"># Borra la clave 'activo'</span>
+curso = estudiante.pop(<span class="code-string">"curso"</span>)    <span class="code-comment"># Retorna 'Full Stack' y la elimina</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Métodos de Iteración en Diccionarios -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">8. Métodos de Iteración (keys, values, items)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Recorrer Diccionarios</h2>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-blue);">.keys()</div>
+                            <div class="step-content">
+                                <div class="step-title">Todas las Claves</div>
+                                <div class="step-desc">Retorna vista iterable de nombres de atributos.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-green);">.values()</div>
+                            <div class="step-content">
+                                <div class="step-title">Todos los Valores</div>
+                                <div class="step-desc">Retorna todos los datos almacenados.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-purple);">.items()</div>
+                            <div class="step-content">
+                                <div class="step-title">Pares Clave : Valor</div>
+                                <div class="step-desc">Devuelve tuplas <code>(clave, valor)</code> para desempaquetar en loops.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">iterar_diccionarios.py</div>
+                            <div class="editor-lang">PYTHON</div>
+                        </div>
+                        <pre class="code-block">persona = {<span class="code-string">"nombre"</span>: <span class="code-string">"Laura"</span>, <span class="code-string">"rol"</span>: <span class="code-string">"Dev"</span>, <span class="code-string">"nivel"</span>: <span class="code-string">"Senior"</span>}
+
+<span class="code-comment"># Iterar sobre pares clave y valor directamente</span>
+<span class="code-keyword">for</span> clave, valor <span class="code-keyword">in</span> persona.items():
+    <span class="code-builtin">print</span>(<span class="code-string">f"{clave.capitalize()}: {valor}"</span>)</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Casos de Uso de Ordenamiento -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">9. ¿Para qué sirve ordenar en la vida real?</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">¿Por qué es el primer paso de todo programador?</h2>
+                    <p class="slide-main-desc">
+                        Imagina que tienes una habitación con <strong>1,000 libros tirados en el suelo</strong>. Si buscas uno en específico, tendrías que revisar uno por uno hasta cansarte.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">🎯 Regla de Oro en Programación</div>
+                        <p class="callout-text">
+                            <strong>"Ordenamos una sola vez para encontrar cualquier cosa en un segundo."</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-blue);">
+                            <span style="font-size: 1.4rem;">🛍️</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Compras por Internet (Amazon / MercadoLibre)</div>
+                            <div class="icon-card-desc">Cuando ordenas productos de <em>"Menor a Mayor Precio"</em> para encontrar la mejor oferta sin revisar 50 páginas.</div>
+                        </div>
+                    </div>
+
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-green);">
+                            <span style="font-size: 1.4rem;">🏆</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Tabla de Posiciones en Videojuegos</div>
+                            <div class="icon-card-desc">Mostrar en pantalla a los 10 jugadores con mayor puntaje ordenados del 1° al 10°.</div>
+                        </div>
+                    </div>
+
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-purple);">
+                            <span style="font-size: 1.4rem;">📱</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Contactos de tu Teléfono</div>
+                            <div class="icon-card-desc">Están ordenados de la <strong>A a la Z</strong> para que vayas directo a la letra de tu amigo sin leer toda la lista.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: ¿Cómo funcionan Bubble Sort e Insertion Sort? -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">10. ¿Cómo funcionan Bubble Sort e Insertion Sort?</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <div class="icon-card" style="margin-bottom: 14px;">
+                        <div class="icon-badge" style="background-color: var(--step-blue);">
+                            <span style="font-size: 1.4rem;">🫧</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Bubble Sort: "La fila de la escuela"</div>
+                            <div class="icon-card-desc">
+                                Imagina una fila de personas desordenadas. Comparas de dos en dos: si el de la izquierda es más alto que el de la derecha, <strong>cambian de lugar</strong>. Así, el más alto va "flotando" hasta el final como una burbuja.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-green);">
+                            <span style="font-size: 1.4rem;">🃏</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Insertion Sort: "Tus cartas de juego"</div>
+                            <div class="icon-card-desc">
+                                Como cuando juegas cartas (UNO o póquer): tomas una carta nueva en tu mano, miras las que ya tienes ordenadas y la <strong>insertas exactamente en el hueco donde corresponde</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="callout-card">
+                        <div class="callout-title">🤔 ¿Cuál es la diferencia?</div>
+                        <p class="callout-text">
+                            • <strong>Bubble Sort</strong> es genial para aprender cómo la computadora intercambia datos en memoria.
+                            <br><br>
+                            • <strong>Insertion Sort</strong> es mucho más natural y rápido si los datos van llegando de uno en uno o si la lista ya está casi ordenada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Algoritmos de Ordenamiento (Código) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">11. Implementación de Bubble Sort e Insertion Sort</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Bubble Sort vs. Insertion Sort</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Bubble Sort (Burbuja)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">bubble_sort.py</div>
+                            </div>
+                            <pre class="code-block"><span class="code-keyword">def</span> <span class="code-function">bubble_sort</span>(lista):
+    n = <span class="code-builtin">len</span>(lista)
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(n):
+        <span class="code-keyword">for</span> j <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">0</span>, n - i - <span class="code-number">1</span>):
+            <span class="code-keyword">if</span> lista[j] > lista[j + <span class="code-number">1</span>]:
+                lista[j], lista[j + <span class="code-number">1</span>] = lista[j + <span class="code-number">1</span>], lista[j]
+    <span class="code-keyword">return</span> lista
+
+<span class="code-comment"># 📌 Ejemplo con lista desordenada</span>
+precios = [<span class="code-number">50</span>, <span class="code-number">20</span>, <span class="code-number">40</span>, <span class="code-number">10</span>, <span class="code-number">30</span>]
+resultado = <span class="code-function">bubble_sort</span>(precios)
+<span class="code-builtin">print</span>(resultado)
+<span class="code-comment"># Salida: [10, 20, 30, 40, 50]</span></pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Insertion Sort (Inserción)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">insertion_sort.py</div>
+                            </div>
+                            <pre class="code-block"><span class="code-keyword">def</span> <span class="code-function">insertion_sort</span>(lista):
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">1</span>, <span class="code-builtin">len</span>(lista)):
+        clave = lista[i]
+        j = i - <span class="code-number">1</span>
+        <span class="code-keyword">while</span> j >= <span class="code-number">0</span> <span class="code-keyword">and</span> clave < lista[j]:
+            lista[j + <span class="code-number">1</span>] = lista[j]
+            j -= <span class="code-number">1</span>
+        lista[j + <span class="code-number">1</span>] = clave
+    <span class="code-keyword">return</span> lista
+
+<span class="code-comment"># 📌 Ejemplo con lista desordenada</span>
+edades = [<span class="code-number">25</span>, <span class="code-number">18</span>, <span class="code-number">40</span>, <span class="code-number">12</span>, <span class="code-number">30</span>]
+resultado = <span class="code-function">insertion_sort</span>(edades)
+<span class="code-builtin">print</span>(resultado)
+<span class="code-comment"># Salida: [12, 18, 25, 30, 40]</span></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Casos de Uso de Búsqueda -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">12. Búsqueda Lineal vs. Búsqueda Binaria</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <div class="icon-card" style="margin-bottom: 14px;">
+                        <div class="icon-badge" style="background-color: var(--step-orange);">
+                            <span style="font-size: 1.4rem;">🔑</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Búsqueda Lineal: "Buscar las llaves"</div>
+                            <div class="icon-card-desc">
+                                Miras en el bolsillo 1, luego en el 2, luego en el 3... uno por uno. Funciona aunque todo esté desordenado, pero si tienes 100 bolsillos tardarás mucho.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="icon-card">
+                        <div class="icon-badge" style="background-color: var(--step-green);">
+                            <span style="font-size: 1.4rem;">🎯</span>
+                        </div>
+                        <div class="icon-card-content">
+                            <div class="icon-card-title">Búsqueda Binaria: "Adivina el Número"</div>
+                            <div class="icon-card-desc">
+                                Si piensas un número del 1 al 100 y preguntas: <em>"¿Es 50?"</em> y te dicen <em>"Es MAYOR"</em>, ¡descartas la mitad (1 al 50) de un solo golpe! En solo 5 o 6 preguntas lo adivinas siempre.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="callout-card">
+                        <div class="callout-title">⚡ La Gran Diferencia</div>
+                        <p class="callout-text">
+                            • <strong>Búsqueda Lineal:</strong> Úsala cuando la lista esté <strong>desordenada</strong> o tenga muy poquitos elementos.
+                            <br><br>
+                            • <strong>Búsqueda Binaria:</strong> Requiere que la lista esté <strong>ordenada</strong>, pero es tan rápida que puede encontrar 1 dato entre 1 millón en apenas 20 intentos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Algoritmos de Búsqueda (Código) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">13. Implementación de Búsqueda Lineal y Binaria</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Búsqueda Lineal vs. Búsqueda Binaria</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Búsqueda Lineal (Lista Desordenada)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">linear_search.py</div>
+                            </div>
+                            <pre class="code-block"><span class="code-keyword">def</span> <span class="code-function">busqueda_lineal</span>(lista, objetivo):
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-builtin">len</span>(lista)):
+        <span class="code-keyword">if</span> lista[i] == objetivo:
+            <span class="code-keyword">return</span> i  <span class="code-comment"># Índice hallado</span>
+    <span class="code-keyword">return</span> -<span class="code-number">1</span>
+
+<span class="code-comment"># 📌 Ejemplo: buscar "pera"</span>
+frutas = [<span class="code-string">"manzana"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"pera"</span>, <span class="code-string">"uva"</span>]
+pos = <span class="code-function">busqueda_lineal</span>(frutas, <span class="code-string">"pera"</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"Encontrado en índice: {pos}"</span>)
+<span class="code-comment"># Salida: Encontrado en índice: 2</span></pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Búsqueda Binaria (Lista YA Ordenada)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">binary_search.py</div>
+                            </div>
+                            <pre class="code-block"><span class="code-keyword">def</span> <span class="code-function">busqueda_binaria</span>(lista_ord, objetivo):
+    ini, fin = <span class="code-number">0</span>, <span class="code-builtin">len</span>(lista_ord) - <span class="code-number">1</span>
+    <span class="code-keyword">while</span> ini <= fin:
+        medio = (ini + fin) // <span class="code-number">2</span>
+        <span class="code-keyword">if</span> lista_ord[medio] == objetivo:
+            <span class="code-keyword">return</span> medio
+        <span class="code-keyword">elif</span> lista_ord[medio] < objetivo:
+            ini = medio + <span class="code-number">1</span>
+        <span class="code-keyword">else</span>:
+            fin = medio - <span class="code-number">1</span>
+    <span class="code-keyword">return</span> -<span class="code-number">1</span>
+
+<span class="code-comment"># 📌 Ejemplo: buscar el número 40</span>
+numeros = [<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>, <span class="code-number">40</span>, <span class="code-number">50</span>, <span class="code-number">60</span>]
+pos = <span class="code-function">busqueda_binaria</span>(numeros, <span class="code-number">40</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"Encontrado en índice: {pos}"</span>)
+<span class="code-comment"># Salida: Encontrado en índice: 3</span></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: Resumen del Módulo -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">14. Resumen General del Módulo</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Listas en Python</div>
+                            <div class="step-desc">Ideales para secuencias ordenadas y mutables. Se gestionan con <code>append</code>, <code>insert</code>, <code>pop</code> y <code>remove</code>.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Diccionarios Clave-Valor</div>
+                            <div class="step-desc">Estructuras clave-valor para modelar entidades con acceso ultrarrápido O(1) y métodos como <code>.get()</code> y <code>.items()</code>.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Algoritmos de Ordenamiento</div>
+                            <div class="step-desc">Bubble Sort e Insertion Sort nos enseñan la mecánica de reordenamiento y la importancia de la complejidad computacional O(n²).</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-orange);">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Algoritmos de Búsqueda</div>
+                            <div class="step-desc">Comparación entre Búsqueda Lineal O(n) y Búsqueda Binaria O(log n) en conjuntos de datos previamente ordenados.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controles de Navegación -->
+    <div class="nav-controls">
+        <div class="nav-btn-group">
+            <a href="../index.html" class="nav-btn nav-btn-outline">🏠 Menú Principal</a>
+            <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Anterior</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Diapositiva 1 de 15</div>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Siguiente →</button>
+    </div>
+
+    <div class="keyboard-hint">
+        💡 Usa las teclas <kbd>←</kbd> <kbd>→</kbd> o la barra <kbd>Espacio</kbd> para navegar
+    </div>
+
+    <script src="../assets/js/presentation.js"></script>
+</body>
+</html>

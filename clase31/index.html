@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 31 - 4Geeks Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Barra de progreso superior -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="presentation-container">
+
+        <!-- SLIDE 1: Portada Plantilla -->
+        <div class="slide slide-cover active">
+            <div class="cover-image-side">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop" alt="Clase 31 4Geeks">
+            </div>
+            <div class="cover-text-side">
+                <span class="badge-tag">Clase 31 • 4Geeks Academy</span>
+                <h1 class="cover-title">Clase 31:<br><span>Organizando Código con Funciones y Diccionarios</span></h1>
+                <p class="cover-subtitle">Aprende a estructurar código limpio y modular combinando funciones avanzadas y estructuras de datos.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Diapositiva Base -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">1. Introducción al Tema</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title">Contenido de la Clase 31</h2>
+                <p class="slide-main-desc">
+                    Pega aquí el contenido o compártelo conmigo para estructurar las diapositivas de esta clase.
+                </p>
+                <div class="callout-card" style="margin-top: 15px;">
+                    <div class="callout-title">📌 Próximamente</div>
+                    <p class="callout-text">Esperando el contenido para generar las diapositivas interactivas.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controles de Navegación -->
+    <div class="nav-controls">
+        <div class="nav-btn-group">
+            <a href="../index.html" class="nav-btn nav-btn-outline">🏠 Menú Principal</a>
+            <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Anterior</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Diapositiva 1 de 2</div>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Siguiente →</button>
+    </div>
+
+    <div class="keyboard-hint">
+        💡 Usa las teclas <kbd>←</kbd> <kbd>→</kbd> o la barra <kbd>Espacio</kbd> para navegar
+    </div>
+
+    <script src="../assets/js/presentation.js"></script>
+</body>
+</html>

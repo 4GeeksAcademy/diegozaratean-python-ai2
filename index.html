@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Clases de Python - 4Geeks Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --4geeks-yellow: #FFB800;
+            --4geeks-blue: #0056FF;
+            --4geeks-dark: #0A0F1D;
+            --4geeks-gray: #F4F6F8;
+            --4geeks-card-border: #1E293B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .hub-container {
+            width: 100%;
+            max-width: 1050px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Header del Portal */
+        .hub-header {
+            background: linear-gradient(135deg, rgba(255, 184, 0, 0.1) 0%, rgba(0, 86, 255, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 35px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .hub-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--4geeks-yellow);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .hub-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .hub-title span {
+            color: var(--4geeks-yellow);
+        }
+
+        .hub-subtitle {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        /* Grid de Clases */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .class-card {
+            background-color: #151d30;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .class-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--4geeks-blue);
+            box-shadow: 0 12px 30px -10px rgba(0, 86, 255, 0.3);
+        }
+
+        .class-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .class-number-badge {
+            background-color: var(--4geeks-yellow);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .status-ready {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-pending {
+            background-color: rgba(249, 115, 22, 0.15);
+            color: #fb923c;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .class-card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .class-card-desc {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .class-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 20px;
+            border-top: 1px solid #1e293b;
+            padding-top: 14px;
+        }
+
+        .class-btn {
+            background-color: var(--4geeks-blue);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .class-btn:hover {
+            background-color: #0043cb;
+        }
+
+        .class-btn-secondary {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+
+        .class-btn-secondary:hover {
+            background-color: #334155;
+        }
+
+        /* Tips Card */
+        .tips-panel {
+            background-color: #151d30;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+
+        .tips-panel kbd {
+            background: #0b1120;
+            color: #f8fafc;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hub-container">
+
+        <!-- Header -->
+        <header class="hub-header">
+            <div>
+                <div class="hub-brand">&lt;/&gt; 4Geeks Academy</div>
+                <h1 class="hub-title">Módulo: <span>Python & Algoritmos</span></h1>
+                <p class="hub-subtitle">Selecciona una clase para abrir su presentación interactiva.</p>
+            </div>
+        </header>
+
+        <!-- Grid de Clases -->
+        <div class="classes-grid">
+
+            <!-- CLASE 29 -->
+            <div class="class-card">
+                <div>
+                    <div class="class-card-top">
+                        <span class="class-number-badge">Clase 29</span>
+                        <span class="status-badge status-ready">● Lista (12 Slides)</span>
+                    </div>
+                    <h2 class="class-card-title">Programación Backend con Python</h2>
+                    <p class="class-card-desc">Fundamentos del backend en Python: historia, sintaxis limpia, variables, tipos primitivos, operaciones aritméticas, funciones básicas, scope y bucles.</p>
+                </div>
+                <div>
+                    <div class="class-card-meta">
+                        <span>📊 12 Diapositivas</span>
+                        <span>💻 Editor IDE</span>
+                    </div>
+                    <a href="clase29/index.html" class="class-btn">Ver Diapositivas 🚀</a>
+                </div>
+            </div>
+
+            <!-- CLASE 30 -->
+            <div class="class-card">
+                <div>
+                    <div class="class-card-top">
+                        <span class="class-number-badge">Clase 30</span>
+                        <span class="status-badge status-ready">● Lista (15 Slides)</span>
+                    </div>
+                    <h2 class="class-card-title">Trabajando con Listas y Diccionarios en Python</h2>
+                    <p class="class-card-desc">Estructuras de datos y colecciones: listas, mutabilidad, métodos append/insert/pop, diccionarios clave-valor y algoritmos de ordenamiento y búsqueda.</p>
+                </div>
+                <div>
+                    <div class="class-card-meta">
+                        <span>📊 15 Diapositivas</span>
+                        <span>💻 Editor IDE</span>
+                    </div>
+                    <a href="clase30/index.html" class="class-btn">Ver Diapositivas 🚀</a>
+                </div>
+            </div>
+
+            <!-- CLASE 31 -->
+            <div class="class-card">
+                <div>
+                    <div class="class-card-top">
+                        <span class="class-number-badge">Clase 31</span>
+                        <span class="status-badge status-pending">○ En espera de contenido</span>
+                    </div>
+                    <h2 class="class-card-title">Organizando Código con Funciones y Diccionarios</h2>
+                    <p class="class-card-desc">Organización y arquitectura de código modular: funciones avanzadas, paso de parámetros, retorno de datos, integración con diccionarios y mejores prácticas.</p>
+                </div>
+                <div>
+                    <div class="class-card-meta">
+                        <span>📁 Carpeta clase31/</span>
+                        <span>✨ Lista para contenido</span>
+                    </div>
+                    <a href="clase31/index.html" class="class-btn class-btn-secondary">Abrir Plantilla →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Panel de atajos -->
+        <div class="tips-panel">
+            <span>💡 <strong>Navegación:</strong> Usa <kbd>←</kbd> <kbd>→</kbd> o <kbd>Espacio</kbd> dentro de cualquier presentación.</span>
+            <span>🏠 Puedes regresar a este menú en cualquier momento con el botón <strong>Menú Principal</strong>.</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
