@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clase 31 - 4Geeks Academy</title>
+    <title>Clase 31: Organizando Código con Funciones - 4Geeks Academy</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=2">
 </head>
 <body>
 
@@ -16,32 +16,963 @@
 
     <div class="presentation-container">
 
-        <!-- SLIDE 1: Portada Plantilla -->
+        <!-- SLIDE 1: Portada -->
         <div class="slide slide-cover active">
             <div class="cover-image-side">
-                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop" alt="Clase 31 4Geeks">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop" alt="Python Functions and Architecture">
             </div>
             <div class="cover-text-side">
                 <span class="badge-tag">Clase 31 • 4Geeks Academy</span>
-                <h1 class="cover-title">Clase 31:<br><span>Organizando Código con Funciones y Diccionarios</span></h1>
-                <p class="cover-subtitle">Aprende a estructurar código limpio y modular combinando funciones avanzadas y estructuras de datos.</p>
+                <h1 class="cover-title">Clase 31:<br><span>Organizando Código con Funciones</span></h1>
+                <p class="cover-subtitle">Aprende a estructurar código limpio y modular: parámetros, retornos, ámbito (scope), funciones lambda, consola I/O, persistencia de archivos y el proyecto CLI "Dr. Bytes".</p>
             </div>
         </div>
 
-        <!-- SLIDE 2: Diapositiva Base -->
+        <!-- SLIDE 2: ¿Qué es una Función? -->
         <div class="slide">
             <div class="slide-header">
-                <div class="slide-title-header">1. Introducción al Tema</div>
+                <div class="slide-title-header">1. ¿Qué es una Función?</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Bloques Reutilizables de Código</h2>
+                    <p class="slide-main-desc">
+                        Una <strong>función</strong> es un bloque de instrucciones independiente que realiza una tarea específica. Se define una sola vez con <code>def</code> y se puede ejecutar tantas veces como sea necesario.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">💡 Analogía Cotidiana</div>
+                        <p class="callout-text">
+                            Una función es como el botón de un control remoto: presionas el botón <em>"Encender TV"</em> y ejecuta una serie de pasos automáticos sin que tengas que conectar cables manualmente cada vez.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">funcion_basica.py</div>
+                            <div class="editor-header-right">
+                                <div class="editor-lang">PYTHON</div>
+                                <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="code-block"><span class="code-comment"># 1. Definición de la función con 'def'</span>
+<span class="code-keyword">def</span> <span class="code-function">dar_bienvenida</span>():
+    <span class="code-builtin">print</span>(<span class="code-string">"👾 ¡Bienvenido al centro de comando de la nave!"</span>)
+
+<span class="code-comment"># 2. Invocación o llamada</span>
+<span class="code-function">dar_bienvenida</span>()
+<span class="code-function">dar_bienvenida</span>()  <span class="code-comment"># ¡Reutilizable!</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Parámetros y Retorno (return) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">2. Parámetros y Retorno (return)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Entradas y Salidas de Datos</h2>
+                    <p class="slide-main-desc">
+                        Las funciones pueden recibir datos (<strong>parámetros</strong>) para procesarlos y devolver un resultado (<strong><code>return</code></strong>) al programa principal.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">🥤 Metáfora de la Licuadora</div>
+                        <p class="callout-text">
+                            • <strong>Parámetros (Entrada):</strong> Frutas, leche y hielo.<br>
+                            • <strong>Cuerpo de la función:</strong> El licuado/procesamiento.<br>
+                            • <strong>Return (Salida):</strong> El vaso de jugo listo para servir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">calculo_danio.py</div>
+                            <div class="editor-header-right">
+                                <div class="editor-lang">PYTHON</div>
+                                <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="code-block"><span class="code-comment"># Función con parámetros y valor de retorno</span>
+<span class="code-keyword">def</span> <span class="code-function">calcular_danio_espada</span>(fuerza_base, multiplicador_critico):
+    danio_total = fuerza_base * multiplicador_critico
+    <span class="code-keyword">return</span> danio_total
+
+<span class="code-comment"># Llamada pasando argumentos (50 y 1.5)</span>
+resultado = <span class="code-function">calcular_danio_espada</span>(<span class="code-number">50</span>, <span class="code-number">1.5</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"Daño infligido: {resultado} HP"</span>)
+<span class="code-comment"># Salida: Daño infligido: 75.0 HP</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: ¿Por qué usar Funciones? -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">3. ¿Por qué usar Funciones? (Evitar Código Espagueti)</div>
                 <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
             </div>
             <div class="slide-body">
-                <h2 class="slide-section-title">Contenido de la Clase 31</h2>
-                <p class="slide-main-desc">
-                    Pega aquí el contenido o compártelo conmigo para estructurar las diapositivas de esta clase.
-                </p>
-                <div class="callout-card" style="margin-top: 15px;">
-                    <div class="callout-title">📌 Próximamente</div>
-                    <p class="callout-text">Esperando el contenido para generar las diapositivas interactivas.</p>
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Los 3 Grandes Pilares del Código Modular</h2>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">01</div>
+                        <div class="step-content">
+                            <div class="step-title">Mantenibilidad y Depuración Rápida</div>
+                            <div class="step-desc">En un bloque de 500 líneas encontrar un bug es una pesadilla. Con funciones aisladas, el error se localiza y arregla en segundos.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">02</div>
+                        <div class="step-content">
+                            <div class="step-title">Principio DRY (Don't Repeat Yourself)</div>
+                            <div class="step-desc">Si necesitas una fórmula 10 veces, <strong>no copias y pegas 10 veces</strong>. Creas una función y la invocas donde la necesites.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">03</div>
+                        <div class="step-content">
+                            <div class="step-title">Legibilidad y Abstracción Humana</div>
+                            <div class="step-desc">El código se lee como acciones claras: <code>cargar_archivo()</code>, <code>procesar_datos()</code>, <code>enviar_correo()</code>.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Alcance de las Funciones (Scope) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">4. Alcance de las Variables (Scope Local vs. Global)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">¿Dónde viven tus variables?</h2>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-blue);">Global</div>
+                            <div class="step-content">
+                                <div class="step-title">Variable Global</div>
+                                <div class="step-desc">Creada en el archivo principal. Es visible para todo el programa.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-orange);">Local</div>
+                            <div class="step-content">
+                                <div class="step-title">Variable Local</div>
+                                <div class="step-desc">Creada dentro de una función. <strong>Nace y muere</strong> dentro de ella.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">scope_demo.py</div>
+                            <div class="editor-header-right">
+                                <div class="editor-lang">PYTHON</div>
+                                <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="code-block">energia_escudo = <span class="code-number">100</span>  <span class="code-comment"># Variable GLOBAL</span>
+
+<span class="code-keyword">def</span> <span class="code-function">activar_propulsor</span>():
+    combustible_usado = <span class="code-number">25</span>  <span class="code-comment"># Variable LOCAL</span>
+    <span class="code-builtin">print</span>(<span class="code-string">f"Escudo: {energia_escudo}%"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">f"Combustible: {combustible_usado}L"</span>)
+
+<span class="code-function">activar_propulsor</span>()
+
+<span class="code-comment"># ❌ Error si intentas acceder desde afuera:</span>
+<span class="code-comment"># print(combustible_usado) -> NameError</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Modificar Variables Globales y Buenas Prácticas -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">5. Modificar Variables Globales: Buenas Prácticas</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Por qué evitar 'global' y usar Funciones Puras</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #ef4444; margin-bottom: 4px;">❌ Mala Práctica (Uso de 'global')</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">anti_patron.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block">contador_fallos = <span class="code-number">0</span>
+
+<span class="code-keyword">def</span> <span class="code-function">registrar_fallo</span>():
+    <span class="code-keyword">global</span> contador_fallos  <span class="code-comment"># ⚠️ Efecto secundario</span>
+    contador_fallos += <span class="code-number">1</span>
+
+<span class="code-function">registrar_fallo</span>()</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #10b981; margin-bottom: 4px;">✅ Buena Práctica (Función Pura)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">profesional.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block">contador_fallos = <span class="code-number">0</span>
+
+<span class="code-keyword">def</span> <span class="code-function">registrar_fallo_pro</span>(contador_actual):
+    <span class="code-keyword">return</span> contador_actual + <span class="code-number">1</span>  <span class="code-comment"># Retorno explícito</span>
+
+contador_fallos = <span class="code-function">registrar_fallo_pro</span>(contador_fallos)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Funciones Lambda -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">6. Funciones Lambda (Funciones de Una Línea)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Funciones Anónimas y Directas</h2>
+                    <p class="slide-main-desc">
+                        Una <strong>función lambda</strong> es una función pequeña de una sola línea diseñada para transformaciones rápidas sin necesidad de usar <code>def</code>.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">⚡ Sintaxis Básica</div>
+                        <p class="callout-text">
+                            <code>lambda argumentos : expresión</code>
+                            <br><br>
+                            Muy utilizadas junto a funciones de ordenamiento como <code>sorted()</code> para ordenar listas de diccionarios por una clave específica.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">lambdas.py</div>
+                            <div class="editor-header-right">
+                                <div class="editor-lang">PYTHON</div>
+                                <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="code-block"><span class="code-comment"># 1. Lambda básica de duplicar</span>
+duplicar = <span class="code-keyword">lambda</span> x: x * <span class="code-number">2</span>
+<span class="code-builtin">print</span>(duplicar(<span class="code-number">5</span>))  <span class="code-comment"># 10</span>
+
+<span class="code-comment"># 2. Ordenar lista de diccionarios por nivel</span>
+monstruos = [
+    {<span class="code-string">"nombre"</span>: <span class="code-string">"Goblin"</span>, <span class="code-string">"nivel"</span>: <span class="code-number">3</span>},
+    {<span class="code-string">"nombre"</span>: <span class="code-string">"Dragón"</span>, <span class="code-string">"nivel"</span>: <span class="code-number">99</span>},
+    {<span class="code-string">"nombre"</span>: <span class="code-string">"Orco"</span>, <span class="code-string">"nivel"</span>: <span class="code-number">15</span>}
+]
+
+ordenados = <span class="code-builtin">sorted</span>(monstruos, key=<span class="code-keyword">lambda</span> m: m[<span class="code-string">"nivel"</span>])
+<span class="code-builtin">print</span>(ordenados)</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Invocación Anidada -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">7. Invocación Anidada (Funciones llamando a Funciones)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Composición y Modularidad</h2>
+                    <p class="slide-main-desc">
+                        Una función puede invocar a otras funciones dentro de su cuerpo. Esto permite dividir problemas grandes en subtareas pequeñas y fáciles de verificar.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">🧩 Trabajo en Equipo</div>
+                        <p class="callout-text">
+                            En lugar de hacer todo en una función monstruo, <code>crear_mensaje_alerta()</code> delega la limpieza de texto a <code>formatear_texto()</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">llamadas_anidadas.py</div>
+                            <div class="editor-header-right">
+                                <div class="editor-lang">PYTHON</div>
+                                <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="code-block"><span class="code-keyword">def</span> <span class="code-function">formatear_texto</span>(texto):
+    <span class="code-keyword">return</span> texto.strip().capitalize()
+
+<span class="code-keyword">def</span> <span class="code-function">crear_mensaje_alerta</span>(amenaza, ubicacion):
+    amenaza_limpia = <span class="code-function">formatear_texto</span>(amenaza)
+    ubicacion_limpia = <span class="code-function">formatear_texto</span>(ubicacion)
+    <span class="code-keyword">return</span> <span class="code-string">f"🚨 ALERTA: {amenaza_limpia} en {ubicacion_limpia}."</span>
+
+<span class="code-comment"># Llamada principal</span>
+alerta = <span class="code-function">crear_mensaje_alerta</span>(<span class="code-string">"  zombie  "</span>, <span class="code-string">"  sector 7b  "</span>)
+<span class="code-builtin">print</span>(alerta)
+<span class="code-comment"># Salida: 🚨 ALERTA: Zombie en Sector 7b.</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Buenas Prácticas Clean Code -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">8. Buenas Prácticas de Clean Code en Python</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">Cómo Escribir Código Profesional</h2>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">01</div>
+                        <div class="step-content">
+                            <div class="step-title">Single Responsibility (Responsabilidad Única)</div>
+                            <div class="step-desc">Cada función debe hacer <strong>una sola cosa y hacerla bien</strong>. Si guarda en archivo y calcula precios, divídela en dos.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">02</div>
+                        <div class="step-content">
+                            <div class="step-title">Early Returns (Retorno Temprano)</div>
+                            <div class="step-desc">Sal de la función lo antes posible (<code>if not dato: return</code>) para evitar anidamientos infinitos de <code>if/else</code>.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">03</div>
+                        <div class="step-content">
+                            <div class="step-title">Manejo de Excepciones (try / except)</div>
+                            <div class="step-desc">Protege tu código al interactuar con el exterior (lectura de archivos, entradas de usuario o conexiones a internet).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Entrada y Salida en Consola (Consola I/O) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">9. Entrada y Salida en Terminal (Consola I/O)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Comunicación con el Usuario: print() e input()</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">A. Salida en Consola: <code>print()</code></p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">salida_print.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block">nombre = <span class="code-string">"Diego"</span>
+nivel = <span class="code-number">5</span>
+
+<span class="code-comment"># Concatenación simple con coma</span>
+<span class="code-builtin">print</span>(<span class="code-string">"Hola"</span>, nombre)
+
+<span class="code-comment"># Formato recomendado: f-strings</span>
+<span class="code-builtin">print</span>(<span class="code-string">f"Jugador: {nombre} | Nivel: {nivel}"</span>)</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">B. Entrada del Usuario: <code>input()</code></p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">entrada_input.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block"><span class="code-comment"># Captura de texto y limpieza de espacios</span>
+opcion = <span class="code-builtin">input</span>(<span class="code-string">"Opción (A/B): "</span>).strip().lower()
+
+<span class="code-comment"># ⚠️ Conversión de tipos (Casting) si son números</span>
+edad = <span class="code-builtin">int</span>(<span class="code-builtin">input</span>(<span class="code-string">"Ingresa tu edad: "</span>))
+precio = <span class="code-builtin">float</span>(<span class="code-builtin">input</span>(<span class="code-string">"Ingresa el precio: "</span>))</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Ejemplo Práctico de Consola I/O -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">10. Ejemplo Práctico: Entrada y Salida en Acción</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Mini-Programa Interactivo: Registro de Héroe</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">💻 Código Python (<code>registro.py</code>)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">registro.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block"><span class="code-builtin">print</span>(<span class="code-string">"=== ⚔️ PYTHON ADVENTURE ⚔️ ==="</span>)
+
+<span class="code-comment"># 1. Entrada de texto con limpieza</span>
+nombre = <span class="code-builtin">input</span>(<span class="code-string">"¿Tu nombre?: "</span>).strip().title()
+
+<span class="code-comment"># 2. Entrada numérica con casting</span>
+edad = <span class="code-builtin">int</span>(<span class="code-builtin">input</span>(<span class="code-string">"¿Tu edad?: "</span>))
+
+<span class="code-comment"># 3. Selección y normalización</span>
+rol = <span class="code-builtin">input</span>(<span class="code-string">"Clase (guerrero/mago): "</span>).strip().lower()
+
+<span class="code-comment"># 4. Salida formateada con f-string</span>
+<span class="code-builtin">print</span>(<span class="code-string">"\n✅ FICHA CREADA:"</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"👤 Héroe: {nombre} ({edad} años)"</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"🛡️ Rol: {rol.capitalize()}"</span>)</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">🖥️ Ejecución en Consola (Interacción Real)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">Terminal / Bash</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar consola">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block" style="background-color: #0f172a; color: #f8fafc;">=== ⚔️ PYTHON ADVENTURE ⚔️ ===
+¿Tu nombre?: <span style="color: #4ade80; font-weight: 700;"> diego ramirez </span>
+¿Tu edad?: <span style="color: #4ade80; font-weight: 700;">22</span>
+Clase (guerrero/mago): <span style="color: #4ade80; font-weight: 700;">MAGO</span>
+
+✅ FICHA CREADA:
+👤 Héroe: Diego Ramirez (22 años)
+🛡️ Rol: Mago</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Modos de Apertura de Archivos -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">11. Persistencia: Modos de Archivo ('r', 'w', 'a')</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 8px;">¿Por qué guardar en archivos (.txt o .csv)?</h2>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">'r'</div>
+                        <div class="step-content">
+                            <div class="step-title">Modo Read (Lectura)</div>
+                            <div class="step-desc">Solo lectura. Si el archivo no existe en el disco, lanza un error (<code>FileNotFoundError</code>).</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-orange);">'w'</div>
+                        <div class="step-content">
+                            <div class="step-title">Modo Write (Escritura desde Cero)</div>
+                            <div class="step-desc">Si el archivo no existe lo crea; pero si ya existe, <strong>borra todo su contenido anterior</strong> y escribe desde cero.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">'a'</div>
+                        <div class="step-content">
+                            <div class="step-title">Modo Append (Anexar al Final)</div>
+                            <div class="step-desc">Si no existe lo crea; si ya existe, <strong>agrega la nueva información al final</strong> sin borrar nada anterior.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Lectura y Escritura con with open(...) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">12. Lectura y Escritura con with open(...)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">La Sentencia with open(...)</h2>
+                    <p class="slide-main-desc">
+                        Es la forma estándar y segura en Python. Se encarga de <strong>abrir y cerrar el archivo automáticamente</strong>, evitando fugas de memoria o bloqueos en disco.
+                    </p>
+                    <div class="callout-card">
+                        <div class="callout-title">🔒 Seguridad Garantizada</div>
+                        <p class="callout-text">
+                            Incluso si ocurre un error dentro del bloque <code>with</code>, Python garantiza que el archivo se cerrará correctamente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="editor-container" style="margin-top: 0;">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="editor-dot dot-red"></span>
+                                <span class="editor-dot dot-yellow"></span>
+                                <span class="editor-dot dot-green"></span>
+                            </div>
+                            <div class="editor-filename">archivos_demo.py</div>
+                            <div class="editor-header-right">
+                                <div class="editor-lang">PYTHON</div>
+                                <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="code-block"><span class="code-comment"># 1. Escribir / Sobrescribir ('w')</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"nota.txt"</span>, mode=<span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    f.write(<span class="code-string">"Esta es la primera línea.\n"</span>)
+
+<span class="code-comment"># 2. Anexar sin borrar ('a')</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"nota.txt"</span>, mode=<span class="code-string">"a"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    f.write(<span class="code-string">"Nueva línea agregada al final.\n"</span>)
+
+<span class="code-comment"># 3. Leer línea por línea ('r')</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"nota.txt"</span>, mode=<span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    <span class="code-keyword">for</span> linea <span class="code-keyword">in</span> f:
+        <span class="code-builtin">print</span>(<span class="code-string">"Línea leída:"</span>, linea.strip())</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Ejemplo de Entrada a Archivo Simple -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">13. Ejemplo: Guardar Entrada del Usuario en Archivo</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Capturar con input() y Guardar con mode="a"</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">💻 Código Python (<code>guardar_nota.py</code>)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">guardar_nota.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block"><span class="code-comment"># 1. Pedir texto al usuario</span>
+nota = <span class="code-builtin">input</span>(<span class="code-string">"Escribe tu recordatorio: "</span>).strip()
+
+<span class="code-comment"># 2. Abrir en modo 'a' (Append)</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"mis_notas.txt"</span>, mode=<span class="code-string">"a"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    f.write(<span class="code-string">f"📝 {nota}\n"</span>)
+
+<span class="code-builtin">print</span>(<span class="code-string">"✅ ¡Nota guardada en 'mis_notas.txt'!"</span>)</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">📄 Resultado en Consola y en el Disco</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">Terminal + mis_notas.txt</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar texto">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block" style="background-color: #0f172a; color: #f8fafc;">Escribe tu recordatorio: <span style="color: #4ade80; font-weight: 700;">Estudiar Python</span>
+✅ ¡Nota guardada en 'mis_notas.txt'!
+
+<span style="color: #94a3b8;">--- [Archivo mis_notas.txt en Disco] ---</span>
+📝 Comprar leche en el supermercado
+📝 Estudiar Python</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: Ejemplo con Bucle While -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">14. Ejemplo con Bucle while: Agregar Múltiples Líneas</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Menú Interactivo Continuo con while</h2>
+                <div class="two-columns" style="margin-top: 6px;">
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">💻 Código Python (<code>diario_while.py</code>)</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">diario_while.py</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block"><span class="code-keyword">while</span> <span class="code-builtin">True</span>:
+    opcion = <span class="code-builtin">input</span>(<span class="code-string">"\n¿Agregar nota? (si/salir): "</span>).strip().lower()
+
+    <span class="code-keyword">if</span> opcion == <span class="code-string">"salir"</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"👋 ¡Programa finalizado!"</span>)
+        <span class="code-keyword">break</span>
+    <span class="code-keyword">elif</span> opcion == <span class="code-string">"si"</span>:
+        frase = <span class="code-builtin">input</span>(<span class="code-string">"Ingresa la frase: "</span>).strip()
+        <span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"diario.txt"</span>, mode=<span class="code-string">"a"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+            f.write(<span class="code-string">f"{frase}\n"</span>)
+        <span class="code-builtin">print</span>(<span class="code-string">"💾 Línea agregada al archivo."</span>)
+    <span class="code-keyword">else</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"⚠️ Escribe 'si' o 'salir'."</span>)</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 4px;">🖥️ Ejecución en Consola</p>
+                        <div class="editor-container" style="margin-top: 0;">
+                            <div class="editor-header">
+                                <div class="editor-dots">
+                                    <span class="editor-dot dot-red"></span>
+                                    <span class="editor-dot dot-yellow"></span>
+                                    <span class="editor-dot dot-green"></span>
+                                </div>
+                                <div class="editor-filename">Terminal / Bash</div>
+                                <div class="editor-header-right">
+                                    <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar consola">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="code-block" style="background-color: #0f172a; color: #f8fafc;">¿Agregar nota? (si/salir): <span style="color: #4ade80; font-weight: 700;">si</span>
+Ingresa la frase: <span style="color: #4ade80; font-weight: 700;">Hoy aprendí funciones</span>
+💾 Línea agregada al archivo.
+
+¿Agregar nota? (si/salir): <span style="color: #4ade80; font-weight: 700;">si</span>
+Ingresa la frase: <span style="color: #4ade80; font-weight: 700;">Los bucles son útiles</span>
+💾 Línea agregada al archivo.
+
+¿Agregar nota? (si/salir): <span style="color: #4ade80; font-weight: 700;">salir</span>
+👋 ¡Programa finalizado!</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: Proyecto CLI Dr. Bytes -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">15. Proyecto Práctico CLI: "Dr. Bytes"</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body slide-two-cols">
+                <div class="slide-col-left">
+                    <h2 class="slide-section-title">Bot de Soporte Emocional con Memoria</h2>
+                    <p class="slide-main-desc">
+                        Construiremos un asistente de consola interactivo que combina funciones, entradas de usuario y archivos de texto persistentes.
+                    </p>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-blue);">🤖</div>
+                            <div class="step-content">
+                                <div class="step-title">Interacción Dinámica</div>
+                                <div class="step-desc">Pregunta al usuario cómo se siente hoy (bien / mal / salir).</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number" style="background-color: var(--step-green);">💾</div>
+                            <div class="step-content">
+                                <div class="step-title">Persistencia en Disco</div>
+                                <div class="step-desc">Guarda recuerdos felices en un archivo <code>memoria_feliz.txt</code>.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-col-right">
+                    <div class="callout-card">
+                        <div class="callout-title">🧠 Comportamiento Inteligente</div>
+                        <p class="callout-text">
+                            • <strong>Si el usuario dice "bien":</strong> Pide el motivo y lo guarda con <code>mode="a"</code> (append) en el archivo.
+                            <br><br>
+                            • <strong>Si el usuario dice "mal":</strong> Abre el archivo, busca su último recuerdo feliz y se lo muestra para animarlo.
+                            <br><br>
+                            • <strong>Arquitectura:</strong> 100% modular con funciones de responsabilidad única.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Código Completo Dr. Bytes -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">16. Código Completo: Dr. Bytes (dr_bytes.py)</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <h2 class="slide-section-title" style="margin-bottom: 4px; font-size: 1.65rem;">Implementación Completa del Bot de Consola</h2>
+                <div class="editor-container" style="margin-top: 6px;">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="editor-dot dot-red"></span>
+                            <span class="editor-dot dot-yellow"></span>
+                            <span class="editor-dot dot-green"></span>
+                        </div>
+                        <div class="editor-filename">dr_bytes.py</div>
+                        <div class="editor-header-right">
+                            <div class="editor-lang">PYTHON</div>
+                            <button class="copy-code-btn" type="button" onclick="copyDirect(this)" title="Copiar código">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="code-block" style="max-height: 310px;"><span class="code-keyword">import</span> os
+
+ARCHIVO_MEMORIA = <span class="code-string">"memoria_feliz.txt"</span>
+
+<span class="code-comment"># --- 1. PERSISTENCIA DE ARCHIVOS ---</span>
+<span class="code-keyword">def</span> <span class="code-function">guardar_recuerdo_positivo</span>(motivo):
+    <span class="code-keyword">try</span>:
+        <span class="code-keyword">with</span> <span class="code-builtin">open</span>(ARCHIVO_MEMORIA, mode=<span class="code-string">"a"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> archivo:
+            archivo.write(<span class="code-string">f"{motivo}\n"</span>)
+        <span class="code-builtin">print</span>(<span class="code-string">"💾 [Memoria]: He guardado este recuerdo en mi disco duro."</span>)
+    <span class="code-keyword">except</span> IOError <span class="code-keyword">as</span> error:
+        <span class="code-builtin">print</span>(<span class="code-string">f"⚠️ Error al guardar: {error}"</span>)
+
+<span class="code-keyword">def</span> <span class="code-function">leer_todos_los_recuerdos</span>():
+    <span class="code-keyword">if</span> <span class="code-keyword">not</span> os.path.exists(ARCHIVO_MEMORIA):
+        <span class="code-keyword">return</span> []
+    <span class="code-keyword">try</span>:
+        <span class="code-keyword">with</span> <span class="code-builtin">open</span>(ARCHIVO_MEMORIA, mode=<span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> archivo:
+            <span class="code-keyword">return</span> [linea.strip() <span class="code-keyword">for</span> linea <span class="code-keyword">in</span> archivo <span class="code-keyword">if</span> linea.strip()]
+    <span class="code-keyword">except</span> IOError <span class="code-keyword">as</span> error:
+        <span class="code-builtin">print</span>(<span class="code-string">f"⚠️ Error al leer: {error}"</span>)
+        <span class="code-keyword">return</span> []
+
+<span class="code-keyword">def</span> <span class="code-function">obtener_ultimo_recuerdo</span>():
+    recuerdos = <span class="code-function">leer_todos_los_recuerdos</span>()
+    <span class="code-keyword">return</span> recuerdos[-<span class="code-number">1</span>] <span class="code-keyword">if</span> recuerdos <span class="code-keyword">else</span> <span class="code-builtin">None</span>
+
+<span class="code-comment"># --- 2. INTERACCIÓN CON EL USUARIO ---</span>
+<span class="code-keyword">def</span> <span class="code-function">procesar_estado_positivo</span>():
+    <span class="code-builtin">print</span>(<span class="code-string">"\n✨ ¡Qué excelente noticia! Me alegra mucho escucharlo."</span>)
+    motivo = <span class="code-builtin">input</span>(<span class="code-string">"Cuéntame, ¿qué te hizo sentir tan bien?: "</span>).strip()
+    <span class="code-keyword">if</span> <span class="code-keyword">not</span> motivo:
+        <span class="code-builtin">print</span>(<span class="code-string">"Entendido. ¡Sigue disfrutando tu día! 😊"</span>)
+        <span class="code-keyword">return</span>
+    <span class="code-function">guardar_recuerdo_positivo</span>(motivo)
+
+<span class="code-keyword">def</span> <span class="code-function">procesar_estado_negativo</span>():
+    <span class="code-builtin">print</span>(<span class="code-string">"\n🌧️ Lamento mucho que hoy no sea un buen día..."</span>)
+    ultimo_recuerdo = <span class="code-function">obtener_ultimo_recuerdo</span>()
+    <span class="code-keyword">if</span> ultimo_recuerdo:
+        <span class="code-builtin">print</span>(<span class="code-string">f'\n💡 No te desanimes. Hace poco me contaste que:\n   👉 "{ultimo_recuerdo}"'</span>)
+    <span class="code-keyword">else</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"Aún no tengo recuerdos felices guardados, ¡pero te mando un abrazo digital! 🫂"</span>)
+
+# --- 3. BUCLE PRINCIPAL DEL BOT ---
+<span class="code-keyword">def</span> <span class="code-function">ejecutar_dr_bytes</span>():
+    <span class="code-builtin">print</span>(<span class="code-string">"="</span> * <span class="code-number">55</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">"   🤖 DR. BYTES - ASISTENTE EMOCIONAL CLI"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">"="</span> * <span class="code-number">55</span>)
+    
+    <span class="code-keyword">while</span> <span class="code-builtin">True</span>:
+        estado = <span class="code-builtin">input</span>(<span class="code-string">"\n¿Cómo te sientes hoy? (bien / mal / salir): "</span>).strip().lower()
+        
+        <span class="code-keyword">if</span> estado == <span class="code-string">"salir"</span>:
+            <span class="code-builtin">print</span>(<span class="code-string">"\n👋 ¡Hasta luego! Gracias por hablar con Dr. Bytes. 🤖💙"</span>)
+            <span class="code-keyword">break</span>
+        <span class="code-keyword">elif</span> estado == <span class="code-string">"bien"</span>:
+            <span class="code-function">procesar_estado_positivo</span>()
+        <span class="code-keyword">elif</span> estado == <span class="code-string">"mal"</span>:
+            <span class="code-function">procesar_estado_negativo</span>()
+        <span class="code-keyword">else</span>:
+            <span class="code-builtin">print</span>(<span class="code-string">f"🤔 Opción no reconocida: '{estado}'. Escribe bien, mal o salir."</span>)
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    <span class="code-function">ejecutar_dr_bytes</span>()</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: Resumen General -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title-header">17. Resumen General del Módulo</div>
+                <div class="logo-container">&lt;/&gt; 4Geeks academy</div>
+            </div>
+            <div class="slide-body">
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-blue);">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Modularidad con Funciones</div>
+                            <div class="step-desc">Encapsulan lógica reutilizable, reciben parámetros y retornan resultados explícitos cumpliendo el principio DRY.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-green);">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Control de Scope y Consola I/O</div>
+                            <div class="step-desc">Uso de funciones puras en lugar de <code>global</code>, captura con <code>input()</code> y formato con f-strings.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-purple);">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Lambdas e Invocación Anidada</div>
+                            <div class="step-desc">Transformaciones directas de una línea con <code>lambda</code> y composición de funciones para resolver tareas paso a paso.</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number" style="background-color: var(--step-orange);">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Persistencia con Archivos en Disco</div>
+                            <div class="step-desc">Manejo seguro con <code>with open()</code> en modos <code>'r'</code>, <code>'w'</code> y <code>'a'</code> (append) con bucles while y el bot Dr. Bytes.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -54,7 +985,7 @@
             <a href="../index.html" class="nav-btn nav-btn-outline">🏠 Menú Principal</a>
             <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Anterior</button>
         </div>
-        <div class="slide-counter" id="slideCounter">Diapositiva 1 de 2</div>
+        <div class="slide-counter" id="slideCounter">Diapositiva 1 de 18</div>
         <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Siguiente →</button>
     </div>
 
@@ -62,6 +993,6 @@
         💡 Usa las teclas <kbd>←</kbd> <kbd>→</kbd> o la barra <kbd>Espacio</kbd> para navegar
     </div>
 
-    <script src="../assets/js/presentation.js"></script>
+    <script src="../assets/js/presentation.js?v=2"></script>
 </body>
 </html>
